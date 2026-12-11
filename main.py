@@ -28,6 +28,10 @@ def main() -> int:
         print(f"error: line is {len(LINE)} characters, must be 1-140",
               file=sys.stderr)
         return 1
+    if "1%" not in LINE:
+        print("error: line must be about the phone dying at 1%",
+              file=sys.stderr)
+        return 1
     if LINE.strip() == "" or "\n" in LINE:
         print("error: line must be a single non-blank line", file=sys.stderr)
         return 1
@@ -45,6 +49,10 @@ def main() -> int:
     if written != LINE:
         print("error: output does not match the line", file=sys.stderr)
         return 1
+    if len(written.encode("utf-8")) != 110:
+        print("error: output must be exactly 110 bytes", file=sys.stderr)
+        return 1
+    print(written)
     print(f"wrote {dest} ({len(written)} characters)")
     return 0
 
